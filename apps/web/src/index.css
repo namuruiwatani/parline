@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+:root {
+  --bg-canvas: #f7f4ee;
+  --bg-surface: #fdfcf9;
+  --bg-subtle: #efeae0;
+  --border-hairline: #ddd6c9;
+  --text-primary: #15181c;
+  --text-secondary: #5a6069;
+  --text-muted: #7a808a;
+  --accent-cobalt: #1e40af;
+  --accent-ochre: #b45309;
+  --accent-teal: #0f766e;
+  --accent-crimson: #b91c1c;
+  --accent-emerald: #047857;
+}
+
+:root[data-theme="dark"] {
+  --bg-canvas: #0d1117;
+  --bg-surface: #141922;
+  --bg-subtle: #1c222e;
+  --border-hairline: #283141;
+  --text-primary: #e8ecf2;
+  --text-secondary: #9ba5b4;
+  --text-muted: #6c7687;
+  --accent-cobalt: #60a5fa;
+  --accent-ochre: #f59e0b;
+  --accent-teal: #2dd4bf;
+  --accent-crimson: #f87171;
+  --accent-emerald: #34d399;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family:
+    "Plus Jakarta Sans",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-editorial {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+
+.font-mono-tabular {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
