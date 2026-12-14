@@ -1,0 +1,26 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    environment:
+      PORT: 4000
+      HOST: 0.0.0.0
+      PARLINE_DB_PATH: /data/parline.db
+      PARLINE_CORS_ORIGIN: http://localhost:8080
+    volumes:
+      - parline_data:/data
+    ports:
+      - "4000:4000"
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    depends_on:
+      - api
+    ports:
+      - "8080:80"
+
+volumes:
+  parline_data:
