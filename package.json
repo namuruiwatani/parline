@@ -1,0 +1,44 @@
+{
+  "name": "parline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sovereign yield curve, breakeven inflation, and U.S. dollar funding plumbing workbench powered by official Treasury and NY Fed feeds.",
+  "license": "MIT",
+  "author": "Namuru Iwatani <dev.namuru@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/namuruiwatani/parline.git"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "node --run dev:api",
+    "dev:api": "npm --workspace=@parline/api run dev",
+    "dev:web": "npm --workspace=@parline/web run dev",
+    "build": "npm run build:analytics && npm run build:api && npm run build:web",
+    "build:analytics": "npm --workspace=@parline/analytics run build",
+    "build:api": "npm --workspace=@parline/api run build",
+    "build:web": "npm --workspace=@parline/web run build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "npm --workspaces --if-present run typecheck",
+    "lint": "eslint .",
+    "format:check": "prettier --check .",
+    "format:write": "prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.1",
+    "@types/node": "^24.0.0",
+    "eslint": "^9.39.1",
+    "prettier": "^3.7.4",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1",
+    "vitest": "^4.0.15"
+  }
+}
